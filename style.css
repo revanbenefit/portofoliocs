@@ -1,0 +1,381 @@
+/* Reset CSS dan Import Font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #111827; /* Dark modern theme */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #ffffff;
+    position: relative;
+    /* Optional: noise texture for extra realistic feel */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Background Effects: Colored Orbs mimicking 3D elements */
+.background-orbs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 10s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-30px) scale(1.05); }
+}
+
+.orb-1 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, #8b5cf6 0%, transparent 70%); /* Violet */
+    top: -150px;
+    left: -100px;
+}
+
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #c026d3 0%, transparent 70%); /* Fuchsia */
+    bottom: -150px;
+    right: -50px;
+    animation-direction: alternate-reverse;
+}
+
+.orb-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #3b82f6 0%, transparent 70%); /* Blue */
+    top: 40%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    opacity: 0.4;
+    animation-duration: 15s;
+}
+
+/* Wrapper untuk kartu dan peringatan */
+.login-container {
+    z-index: 10;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Efek Glassmorphism (Kaca) pada Kartu Login */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03); /* Sedikit warna putih transparan */
+    backdrop-filter: blur(20px);          /* Efek Buram ala kaca */
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Bingkai tipis mengkilap */
+    border-radius: 24px;
+    padding: 40px 35px;
+    width: 100%;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Pantulan Cahaya (Shine) melintasi kartu kaca */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    animation: shine 6s infinite ease-in-out;
+}
+
+@keyframes shine {
+    0% { left: -150%; }
+    20% { left: 200%; }
+    100% { left: 200%; }
+}
+
+/* Typografi Judul */
+.glass-card h2 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    background: linear-gradient(to right, #fff, #9ca3af);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Lingkaran profil / icon tengah */
+.profile-icon {
+    width: 75px;
+    height: 75px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 35px;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.profile-icon i {
+    font-size: 32px;
+    color: #111827;
+}
+
+/* Form Groups */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.input-group .icon, 
+.input-group .toggle-password {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
+}
+
+.input-group .icon {
+    left: 18px;
+}
+
+/* Input Styles */
+.input-group input {
+    width: 100%;
+    padding: 16px 45px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-group input:focus {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 10px rgba(255,255,255,0.05);
+}
+
+.input-group .toggle-password {
+    right: 18px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.input-group .toggle-password:hover {
+    color: #fff;
+}
+
+/* Options (Remember me & Forgot Password) */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 13px;
+    margin-top: -5px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.2s ease;
+}
+
+.remember:hover {
+    color: #fff;
+}
+
+.remember input {
+    display: none;
+}
+
+/* Custom Checkbox Design */
+.checkmark {
+    width: 16px;
+    height: 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.remember input:checked ~ .checkmark {
+    background: #fff;
+    border-color: #fff;
+}
+
+.remember input:checked ~ .checkmark::after {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #111827;
+    font-size: 10px;
+}
+
+.forgot-pwd {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgot-pwd:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Log In Button */
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #f9fafb 0%, #d1d5db 100%);
+    color: #111827;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%);
+}
+
+.login-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Sign Up Link */
+.signup-link {
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.signup-link a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 5px;
+    transition: color 0.2s;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Footer Section - Peringatan Keamanan Cyber */
+.cyber-warning {
+    margin-top: 20px;
+    width: 100%;
+    background: rgba(220, 38, 38, 0.15); /* Transparan kemerahan */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(239, 68, 68, 0.4); 
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.cyber-warning::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 4px; height: 100%;
+    background: #ef4444;       /* Garis pinggir merah yang tegas */
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+
+.cyber-warning i {
+    font-size: 22px;
+    color: #f87171;
+    margin-top: 2px;
+}
+
+.cyber-warning span {
+    font-size: 12px;
+    color: #fca5a5;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+}
+
+.cyber-warning strong {
+    color: #f87171;
+    font-weight: 600;
+}
+
+/* Responsiveness untuk Mobile */
+@media (max-width: 480px) {
+    .glass-card {
+        padding: 30px 25px;
+        border-radius: 20px;
+    }
+    
+    .cyber-warning {
+        padding: 15px;
+    }
+    
+    .profile-icon {
+        width: 65px;
+        height: 65px;
+        margin-bottom: 25px;
+    }
+    
+    .profile-icon i {
+        font-size: 28px;
+    }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Keamanan Cyber - Simulasi Login</title>
+    <!-- Font Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Latar belakang abstrak -->
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="login-container">
+        <!-- Kartu Utama Glassmorphism -->
+        <div class="glass-card">
+            <h2>Secure Portal</h2>
+            
+            <div class="profile-icon">
+                <i class="fa-brands fa-twitter" style="color: #1DA1F2;"></i>
+            </div>
+
+            <form action="#" method="POST" onsubmit="event.preventDefault();">
+                <!-- Username -->
+                <div class="input-group">
+                    <i class="fa-solid fa-user icon"></i>
+                    <input type="text" id="username" placeholder="Your user name" required autocomplete="off">
+                </div>
+                
+                <!-- Password -->
+                <div class="input-group">
+                    <i class="fa-solid fa-lock icon"></i>
+                    <input type="password" id="password" placeholder="Password" required autocomplete="off">
+                    <i class="fa-solid fa-eye-slash toggle-password"></i>
+                </div>
+
+                <!-- Remember me dan Forgot Password -->
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-pwd">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">Log In</button>
+
+                <p class="signup-link">Don't have an account? <a href="#">Sign Up</a></p>
+            </form>
+        </div>
+        
+        <!-- Peringatan Edukasi Keamanan Cyber -->
+        <footer class="cyber-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span><strong>PERHATIAN:</strong> Halaman ini adalah simulasi edukasi keamanan cyber, perhatikan url sebelum memasukan data sensitive.</span>
+        </footer>
+    </div>
+    
+    <!-- Script untuk lihat/sembunyi password -->
+    <script>
+        const togglePassword = document.querySelector('.toggle-password');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Toggle icon mata
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+</body>
+</html>
